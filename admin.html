@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin · Dereli Hekatlon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <span class="logo">◣</span>
+    <strong>admin</strong>
+    <span class="hdr-sep">/</span>
+    <span class="hdr-sub">Dereli Hekatlon</span>
+  </div>
+  <div class="hdr-right">
+    <span id="save-status" class="save-status saved">
+      <span class="dot"></span>
+      <span class="save-text">kaydedildi</span>
+    </span>
+    <button id="btn-export" class="btn" title="Tüm değişiklikleri JSON olarak indir">
+      <span class="ic">↓</span> Export
+    </button>
+    <label class="btn" title="JSON dosyasından değişiklikleri yükle">
+      <span class="ic">↑</span> Import
+      <input type="file" id="file-import" accept="application/json,.json" hidden />
+    </label>
+    <button id="btn-reset" class="btn btn-danger" title="Tüm değişiklikleri sıfırla, varsayılana dön">
+      Reset
+    </button>
+    <a href="index.html" target="_blank" class="btn btn-link" title="Siteyi yeni sekmede aç">
+      Siteyi aç <span class="ic">↗</span>
+    </a>
+  </div>
+</header>
+
+<main class="main">
+  <aside class="sidebar" id="sidebar" aria-label="Bölüm seçici"></aside>
+
+  <section class="editor">
+    <div class="editor-head">
+      <span class="editor-eyebrow" id="section-eyebrow">bölüm seç</span>
+      <h2 id="section-title">—</h2>
+      <p id="section-hint">Soldaki menüden bir bölüm seç. Tüm değişiklikler otomatik kaydedilir, sağdaki önizleme anlık güncellenir.</p>
+    </div>
+    <div id="form-body" class="form-body"></div>
+  </section>
+
+  <section class="preview" id="preview-pane">
+    <div class="preview-head">
+      <div class="preview-title">
+        <span class="preview-dot"></span>
+        Canlı Önizleme
+      </div>
+      <div class="preview-tools">
+        <button id="btn-refresh" class="btn btn-sm" title="Önizlemeyi yeniden yükle">↻</button>
+        <button id="btn-toggle-preview" class="btn btn-sm" title="Önizlemeyi gizle/göster">⤢</button>
+      </div>
+    </div>
+    <iframe id="preview-frame" src="index.html" title="Site önizleme"></iframe>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

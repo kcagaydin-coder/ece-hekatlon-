@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Dereli Düşünce Hekatlonu '26 — Muammer Dereli Fen Lisesi tarafından düzenlenen liselerarası iki günlük düşünce etkinliği. 5–6 Mayıs 2026, İzmit." />
+<title>Dereli Düşünce Hekatlonu '26 — KİM NE DER?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor-blob" id="cursorBlob"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">
+    <span class="logo-mark">◣</span>
+    <span>dereli<span class="accent">.hekatlon</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hackathon">Nedir?</a></li>
+    <li><a href="#atolyeler">Atölyeler</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#bilgi">Bilgi</a></li>
+    <li><a href="#ekip">Ekip</a></li>
+    <li><a href="#kareler">Kareler</a></li>
+  </ul>
+  <a href="#iletisim" class="nav-cta closed">Başvurular Kapandı</a>
+</nav>
+
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+
+  <!-- Top status row -->
+  <div class="hero-top">
+    <span class="hero-edition">
+      <span class="he-mark">◣</span>
+      EDITION 01 / MUAMMER DERELİ FEN LİSESİ · İZMİT '26
+    </span>
+    <span class="hero-status closed">
+      <span class="hs-dot"></span>
+      BAŞVURULAR KAPANDI
+    </span>
+  </div>
+
+  <!-- Main composition -->
+  <div class="hero-main">
+    <!-- Left: title -->
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Dereli Düşünce Hekatlonu '26 · sürdürülebilirlik
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line">Kim</span>
+        <span class="line"><em>ne</em> der<span class="period">?</span></span>
+      </h1>
+
+      <div class="hero-meta">
+        <p class="hero-sub">
+          Muammer Dereli Fen Lisesi'nin düzenlediği liselerarası düşünce hekatlonu —
+          beş atölye, on oturum, sayısız rol. Günümüz dünya sorunlarına lise
+          öğrencileriyle çözüm arıyoruz.
+        </p>
+        <div class="hero-actions">
+          <a href="#hackathon" class="btn-primary">Etkinliği keşfet <span>→</span></a>
+          <a href="#atolyeler" class="btn-ghost">Atölyeler</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: date stamp -->
+    <aside class="hero-right">
+      <div class="date-stamp">
+        <div class="ds-corner ds-tl"></div>
+        <div class="ds-corner ds-tr"></div>
+        <div class="ds-corner ds-bl"></div>
+        <div class="ds-corner ds-br"></div>
+
+        <span class="ds-label">SAVE THE DATE</span>
+        <div class="ds-nums">
+          <span class="ds-n">05</span>
+          <span class="ds-slash">—</span>
+          <span class="ds-n">06</span>
+        </div>
+        <span class="ds-month">MAYIS · 2026</span>
+        <div class="ds-divider"></div>
+        <div class="ds-foot">
+          <span>İZMİT / KOCAELİ</span>
+          <span>2 GÜN / 10 OTURUM</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom band: countdown + stats -->
+  <div class="hero-band">
+    <div class="band-cd">
+      <span class="band-label" id="cd-label">
+        <span class="live-dot"></span>
+        ETKİNLİĞE KALAN
+      </span>
+      <div class="band-cd-grid" id="cd-grid">
+        <span class="bcd"><b id="cd-days">00</b><i>gün</i></span>
+        <span class="bcd-sep">:</span>
+        <span class="bcd"><b id="cd-hours">00</b><i>saat</i></span>
+        <span class="bcd-sep">:</span>
+        <span class="bcd"><b id="cd-mins">00</b><i>dk</i></span>
+        <span class="bcd-sep">:</span>
+        <span class="bcd"><b id="cd-secs">00</b><i>sn</i></span>
+      </div>
+    </div>
+
+    <div class="band-stats">
+      <span><b>05</b><i>atölye</i></span>
+      <span class="b-divider"></span>
+      <span><b>10</b><i>oturum</i></span>
+      <span class="b-divider"></span>
+      <span><b>100</b><i>katılımcı</i></span>
+      <span class="b-divider"></span>
+      <span><b>∞</b><i>rol</i></span>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <span class="sc-line"></span>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>KİM NE DER? ◇</span>
+    <span>ÇEVRE &amp; İKLİM ◇</span>
+    <span>SAVAŞ &amp; GÖÇ ◇</span>
+    <span>GELECEK KAYGISI ◇</span>
+    <span>KÜLTÜR &amp; TOPLUM ◇</span>
+    <span>EKONOMİK EŞİTSİZLİKLER ◇</span>
+    <span>KİM NE DER? ◇</span>
+    <span>ÇEVRE &amp; İKLİM ◇</span>
+    <span>SAVAŞ &amp; GÖÇ ◇</span>
+    <span>GELECEK KAYGISI ◇</span>
+    <span>KÜLTÜR &amp; TOPLUM ◇</span>
+    <span>EKONOMİK EŞİTSİZLİKLER ◇</span>
+  </div>
+</div>
+
+<!-- HACKATHON NEDİR? -->
+<section id="hackathon" class="section">
+  <div class="section-head">
+    <span class="eyebrow">01 — kavram</span>
+    <h2 class="section-title">Düşünce <em>hekatlonu</em> nedir?</h2>
+  </div>
+
+  <div class="explainer">
+    <p class="lead">
+      Hekatlon, "hack" ve "marathon" kelimelerinin birleşiminden doğar; klasik anlamıyla
+      kısa sürede bir prototip üretilen maraton etkinliğidir. <strong>Dereli Düşünce
+      Hekatlonu</strong> ise kodun yerine <em>fikri</em> koyar: katılımcılar filozof,
+      bilim insanı, sanatçı veya tarihçi gibi rolleri üstlenerek günümüz dünya sorunlarını
+      tartışır, iki gün boyunca somut çözüm raporları ve sanatsal ürünler ortaya çıkarır.
+    </p>
+
+    <div class="explain-grid">
+      <div class="ex-card">
+        <div class="ex-num">/01</div>
+        <h3>Başvuru</h3>
+        <p>İlgili adaylar başvuru formunu doldurur, neden katılmak istediklerini anlatan bir <em>mektup</em> ve daha önceki deneyimlerini paylaşır.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">/02</div>
+        <h3>Seçim</h3>
+        <p>Hekatlon Kurulu, başvuruları mektup ve deneyim üzerinden değerlendirir. Yeterli görülen adaylar etkinliğe <em>kabul edilir.</em></p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">/03</div>
+        <h3>Rol &amp; Atölye</h3>
+        <p>Kabul edilen katılımcılara atölyeleri ve rolleri e-posta ile iletilir. Katılımcılar kendi rollerini araştırarak <em>etkinliğe hazırlanır.</em></p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">/04</div>
+        <h3>Etkinlik</h3>
+        <p>İki gün boyunca tartışma, eser analizi ve aktiviteler eşliğinde her atölye ortak bir <em>sonuç kağıdı</em> ve sanatsal ürün ortaya çıkarır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMAÇ -->
+<section class="section section-tight">
+  <div class="section-head">
+    <span class="eyebrow">02 — neden</span>
+    <h2 class="section-title">Niye <em>böyle</em> bir şey yapıyoruz?</h2>
+    <p class="section-desc">
+      Dereli Düşünce Hekatlonu, klasik münazara ve yarışma formatlarının dışına çıkarak
+      öğrencilere disiplinlerarası, rol temelli ve yaratıcı bir tartışma ortamı sunmayı
+      hedefler. Aşağıdakiler etkinliğimizin temel amaçlarıdır.
+    </p>
+  </div>
+
+  <div class="goals">
+    <div class="goal">
+      <span class="goal-icon">✱</span>
+      <h3>Farklı bakış açılarını buluşturmak</h3>
+      <p>Kocaeli ilinin farklı liselerinden, farklı sosyo-kültürel altyapılara sahip öğrencileri bir araya getirerek <em>etkileşim ve öğrenme ortamını</em> zenginleştirmek.</p>
+    </div>
+    <div class="goal">
+      <span class="goal-icon">◈</span>
+      <h3>İfade ve iş birliği becerisi</h3>
+      <p>Tartışma, hitabet, ikna ve iş birliği becerilerini geliştirmek; öğrencilerin bireysel ifade <em>özgüvenini</em> artırmak.</p>
+    </div>
+    <div class="goal">
+      <span class="goal-icon">⌖</span>
+      <h3>Kriz yönetimi pratiği</h3>
+      <p>Son dakika gelişen kriz senaryoları üzerinden öğrencilerin <em>analitik düşünme, hızlı karar alma</em> ve sosyal uyum becerilerini geliştirmek.</p>
+    </div>
+    <div class="goal">
+      <span class="goal-icon">⟁</span>
+      <h3>Yaratıcılık ve sanatsal ifade</h3>
+      <p>Yalnızca sosyal ve akademik becerilerin değil, <em>sanatsal ifade gücünün</em> de ön plana çıkarılması; yaratıcılık ve özgüven gelişimi.</p>
+    </div>
+    <div class="goal">
+      <span class="goal-icon">◆</span>
+      <h3>Küresel sorunlara bilinç</h3>
+      <p>İnsan hakları, çevresel sürdürülebilirlik, toplumsal eşitlik ve barış gibi <em>küresel ölçekteki sorunlar</em> üzerine düşünmeyi teşvik etmek.</p>
+    </div>
+    <div class="goal">
+      <span class="goal-icon">▲</span>
+      <h3>Sürdürülebilir çözüm önerileri</h3>
+      <p>Tartışmalar sonucunda yalnızca kısa vadeli değil, uzun vadede de uygulanabilir, <em>sürdürülebilir nitelikte çözümler</em> ve sonuç raporları üretmek.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ATÖLYELER -->
+<section id="atolyeler" class="section">
+  <div class="section-head">
+    <span class="eyebrow">03 — atölyeler</span>
+    <h2 class="section-title">Beş atölye, beş <em>kriz</em>.</h2>
+    <p class="section-desc">Her atölye bağımsız çalışır. Kayıt sırasında ilgi alanına en yakın olanı seçeceksin.</p>
+  </div>
+
+  <div class="workshops">
+
+    <!-- 1 — ENVIRONMENT & CLIMATE CRISIS (English-only workshop) -->
+    <article class="ws" data-color="lime" lang="en">
+      <div class="ws-num">01</div>
+      <div class="ws-tag">in english</div>
+      <h3 class="ws-title">Environmental &amp; Climate Crisis</h3>
+      <p class="ws-hook">"The environment doesn't speak — but the data screams."</p>
+      <div class="ws-body">
+        <p>
+          The only workshop conducted entirely in <strong>English</strong>.
+          Drawing from the IPCC reports, we discuss the global warming, the
+          shift from fossil fuels to renewables, water scarcity and the food
+          security crisis, environmental pollution at both individual and
+          governmental levels, and how technological advancements can either
+          relieve or worsen the climate crisis.
+        </p>
+        <p class="ws-question"><span>?</span> Agenda items:</p>
+        <ul>
+          <li>The social, economic and health-based effects of global warming on human life</li>
+          <li>The causes of and solutions to anthropogenic climate change</li>
+          <li>The effects of technological advancements on the environmental crisis</li>
+          <li>The causes of environmental pollution at the individual and governmental level</li>
+          <li>Ecosystem destruction and the disruptive effects of wars on the environment</li>
+          <li>The socioeconomic effects of the energy transition and the shift from fossil fuels</li>
+          <li>The causes of water scarcity and the food security crisis, preventive measures</li>
+        </ul>
+        <div class="ws-art">
+          <span class="art-label">Featured works</span>
+          <strong>"Earth Song" — Michael Jackson</strong> (official video)<br/>
+          <strong>"Ice Watch" — Olafur Eliasson</strong> · a temporary installation as a visual reminder of climate change's impact on the environment
+        </div>
+        <div class="ws-art" style="margin-top:8px;">
+          <span class="art-label">Workshop activity</span>
+          A card-drawing game where each participant tries to earn the highest score; the events written on the cards relate to environmental problems.
+        </div>
+        <div class="ws-roles">
+          <span>Roles:</span>
+          Greta Thunberg · Naomi Seibt · Nejla Işık · Sylvia Earle · Elon Musk · Stephen Hawking · Donella Meadows · James Lovelock · Rachel Carson · Donald Trump · Slavoj Žižek · Sam Altman · Napoleon (Animal Farm) · Victor Frankenstein · James Hansen · Olafur Eliasson · Vanessa Nakate · Patrick Albert Moore · Wangari Maathai · George Perkins Marsh
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 — SAVAŞ & GÖÇ -->
+    <article class="ws" data-color="amber">
+      <div class="ws-num">02</div>
+      <div class="ws-tag">jeopolitik</div>
+      <h3 class="ws-title">Savaş &amp; Göç</h3>
+      <p class="ws-hook">"Sınırın öbür tarafında doğmuş olsaydım, bugün ben kim olurdum?"</p>
+      <div class="ws-body">
+        <p>
+          Devletler arası kutuplaşmadan doğal kaynak rekabetine, dini-ideolojik-milliyetçi
+          gerekçeli savaşlardan göçmen politikalarına ve nükleer caydırıcılığa kadar
+          altı temel başlık atölyenin merkezinde. Tartışmaların yanı sıra Mavi Vatan,
+          Hidropolitik ve Lityum gibi günümüz örnekleri üzerinden de ilerlenir.
+        </p>
+        <p class="ws-question"><span>?</span> Gündem maddeleri:</p>
+        <ul>
+          <li>Devletler arasındaki kutuplaşmanın devletler üzerindeki etkileri</li>
+          <li>Doğal kaynakların kullanım şeklinin neden olduğu anlaşmazlıklar (Mavi Vatan, lityum, hidropolitik)</li>
+          <li>Dini, ideolojik ve milliyetçi amaçlarla çıkarılan savaşlar</li>
+          <li>Göçmen sayısının artmasının nedenleri ve geliştirilebilecek politikalar</li>
+          <li>Nükleer silahların uluslararası politika ve güvenlik üzerine etkileri</li>
+          <li>Gelişen teknolojilerin (siber savaş, yapay zekâ) devlet politikalarına etkisi</li>
+        </ul>
+        <div class="ws-art">
+          <span class="art-label">İncelenen eser</span>
+          <strong>"Guernica" — Pablo Picasso (1937)</strong> · 26 Nisan 1937'de Nazi Almanyası uçaklarının Guernica şehrini bombalamasını anlatan anıtsal tablo. Savaşın bireyler üzerindeki yıkıcı etkilerinin küresel sembolü.
+        </div>
+        <div class="ws-art" style="margin-top:8px;">
+          <span class="art-label">Atölye etkinliği</span>
+          <strong>"Dünyayı Fethet"</strong> · katılımcılar gruplar halinde bir araya gelir ve güncel olaylar üzerine bilgi yarışmasında kıyasıya yarışır.
+        </div>
+        <div class="ws-roles">
+          <span>Roller:</span>
+          II. Leopold · Francisco Franco · Charlie Chaplin · Janusz Korczak · Nelson Mandela · Mao Zedong · Taliban · Cengiz Han · Robert Oppenheimer · Sophie Scholl · Winston Churchill · Heinrich Himmler · Mahatma Gandhi · Indira Gandhi · Immanuel Kant · Edward Teller · Vladimir Lenin · Albert Einstein · George Orwell · Che Guevara
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 — GELECEK KAYGISI -->
+    <article class="ws" data-color="violet">
+      <div class="ws-num">03</div>
+      <div class="ws-tag">birey &amp; toplum</div>
+      <h3 class="ws-title">Gelecek Kaygısı</h3>
+      <p class="ws-hook">"Yapay zekâ işimi alacaksa, ben okumaya niye devam ediyorum?"</p>
+      <div class="ws-body">
+        <p>
+          İşsizlik ve ekonomik kaygı, kapitalist ile sosyalist toplumlardaki farklı
+          gelecek tasavvurları, yapay zekânın karar alma süreçlerine girişi, depresif
+          eğilim artışı, küreselleşmenin yarattığı belirsizlik, tüketim kültürünün
+          anlam arayışına etkisi ve modern dünyanın hız-verimlilik ideali — yedi
+          başlık bireyin geleceğe bakışını farklı disiplinlerden inceler.
+        </p>
+        <p class="ws-question"><span>?</span> Gündem maddeleri:</p>
+        <ul>
+          <li>İşsizlik ve ekonomik kaygı (özellikle genç nüfus üzerinde)</li>
+          <li>Kapitalist ve sosyalist toplumlarda gelecek kaygısı</li>
+          <li>Yapay zekânın karar alma süreçlerinde artan rolü ve istihdama etkisi</li>
+          <li>Toplumlarda umutsuzluk ve depresif eğilim artışı (sosyolojik &amp; psikolojik nedenler)</li>
+          <li>Küreselleşmenin getirdiği belirsizlik ve gelecek kaygısı</li>
+          <li>Tüketim kültürü, bireyin anlam arayışı ve ruhsal doyumsuzluk</li>
+          <li>Modern dünyanın hız-verimlilik ideali ve insandaki etkileri</li>
+        </ul>
+        <div class="ws-art">
+          <span class="art-label">İncelenen eser</span>
+          <strong>"Hayvan Çiftliği" — George Orwell</strong> · hayvanların ahır duvarındaki Yedi Emir'in gizlice değiştirildiğini fark etmeleri sahnesinin yorumlanması.
+        </div>
+        <div class="ws-art" style="margin-top:8px;">
+          <span class="art-label">Atölye etkinliği</span>
+          <strong>Satranç Etkinliği</strong> · klasik satranç kuralları + atölyeye özgü taktiksel kurallar. Roller "Beyaz" ve "Siyah" taraflara ayrılır; takımlar tahtadaki stratejik durumlara göre planlama yaparak hamlelerini oynar.
+        </div>
+        <div class="ws-roles">
+          <span>Roller:</span>
+          Georg W. F. Hegel · René Descartes · Karl Marx · Friedrich Nietzsche · John Maynard Keynes · Émile Durkheim · Sigmund Freud · Albert Camus · Isaac Asimov · Rosa Luxemburg · Thomas Hobbes · Milton Friedman · Max Weber · Stephen Hawking · Carl Jung · Jean-Paul Sartre · Adam Smith · İsmail Cem İpekçi · Katniss Everdeen · Wall-E
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 — KÜLTÜREL & TOPLUMSAL -->
+    <article class="ws" data-color="pink">
+      <div class="ws-num">04</div>
+      <div class="ws-tag">toplum</div>
+      <h3 class="ws-title">Toplumsal &amp; Kültürel Sorunlar</h3>
+      <p class="ws-hook">"Yasa önünde eşitiz — peki masada?"</p>
+      <div class="ws-body">
+        <p>
+          Toplumsal kutuplaşmadan ırk temelli ayrımcılığa, sosyal eşitsizliklerden
+          kimlik çatışmalarına ve küresel insan hakları ihlallerine — atölye, bu beş
+          ana eksen üzerinden hem sorunu hem de giderme yollarını tartışır. Eserler
+          üzerinden temsil ve algı incelemesi, atölyenin önemli bir parçası.
+        </p>
+        <p class="ws-question"><span>?</span> Gündem maddeleri:</p>
+        <ul>
+          <li>Toplumsal kutuplaşmanın bireyler ve toplum üzerindeki etkileri</li>
+          <li>Irk temelli ayrımcılığın yarattığı eşitsizlikleri bitirebilmenin yolları</li>
+          <li>Sosyal alandaki eşitsizliklerin bireyler üzerindeki olumsuz sonuçları ve giderilmesine yönelik çözümler</li>
+          <li>Toplumların yaşadığı kimlik çatışmalarının dinamikleri ve toplumsal bütünlüğe etkileri</li>
+          <li>Küresel ölçekte insan haklarının ihlali ve bu ihlallerin toplum üzerindeki sonuçları</li>
+        </ul>
+        <div class="ws-art">
+          <span class="art-label">İncelenen eserler</span>
+          <strong>"Barbie" (2023) — Greta Gerwig</strong> · 2023 yapımlı filmin toplumsal cinsiyet rolleri ekseninde incelenmesi<br/>
+          <strong>"The Three Races or Equality Before the Law" — Francisco Laso</strong> · ressam Francisco Laso tarafından yapılmış tablonun yasa önünde eşitlik alegorisi olarak incelenmesi
+        </div>
+        <div class="ws-roles">
+          <span>Roller:</span>
+          Benito Mussolini · Frida Kahlo · Friedrich Nietzsche · Immanuel Kant · Francisco Franco · Hannah Arendt · Ayetullah Humeyni · Jean-Jacques Rousseau · Pol Pot · John Stuart Mill · Emma Goldman · Jean-Paul Sartre · Simone de Beauvoir · Thomas More · Nelson Mandela · Malala Yousafzai · Che Guevara · Kim Jong-un · Karl Marx · Niccolò Machiavelli · Sigmund Freud
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 — EKONOMİK EŞİTSİZLİKLER -->
+    <article class="ws" data-color="cyan">
+      <div class="ws-num">05</div>
+      <div class="ws-tag">ekonomi</div>
+      <h3 class="ws-title">Ekonomik Eşitsizlikler</h3>
+      <p class="ws-hook">"Aynı dünyada yaşıyoruz ama aynı ekonomide yaşamıyoruz."</p>
+      <div class="ws-body">
+        <p>
+          Ekonomik eşitsizliğin Gini katsayısıyla ölçülmesinden Thomas Piketty ve
+          Daron Acemoğlu'nun kurumsal yaklaşımına; sömürgeciliğin Prebisch-Singer
+          hipoteziyle açıklanan modern etkilerinden COVID-19 sürecindeki aşı
+          erişim adaletsizliğine; ekonomik boykotlardan savaşların arkasındaki
+          mali yaptırımlara — atölyenin beş ekseni eşitsizliği teorik ve tarihsel
+          olarak inceler.
+        </p>
+        <p class="ws-question"><span>?</span> Gündem maddeleri:</p>
+        <ul>
+          <li>Ekonomik eşitsizlik ve toplum (gelir, servet ve tüketim eşitsizliği · Gini katsayısı · Rawls vs Acemoğlu)</li>
+          <li>Gelişmiş ve gelişmekte olan ülkeler arasındaki fark — sömürgeciliğin modern etkileri</li>
+          <li>Pandemi ve küresel sağlık eşitsizliği — sağlık yatırımları ve aşı erişimi</li>
+          <li>Ekonomik boykotlar (Apartheid Güney Afrika örneği)</li>
+          <li>Savaş ve ekonomik yaptırımlar — modern diplomasinin keskin araçları</li>
+        </ul>
+        <div class="ws-art">
+          <span class="art-label">İncelenen eserler</span>
+          <strong>"Parazit" (2019) — Bong Joon Ho</strong> · 1.51.00–1.55.30 doğum günü sahnesi ve 1.34.51 itibarıyla Kim ailesinin evini su basması — kast sistemi, sınıf farklılıkları ve hayatta kalma rekabeti<br/>
+          <strong>"The Bus" — Frida Kahlo</strong> · Meksika toplumundaki sınıf kopukluğunun tabloya yansıması
+        </div>
+        <div class="ws-art" style="margin-top:8px;">
+          <span class="art-label">Atölye uygulaması</span>
+          <strong>Ekonomik Refah Merdiveni</strong> · katılımcılara rastgele kartlar dağıtılır (CEO, işçi, tek ebeveynli öğrenci, işsiz, köy öğretmeni vb). Kart sahipleri "ekonomik refah merdiveninde" nerede durduklarını sıralar; basamağın imkân ve kısıtları üzerine karşılıklı diyaloğa girerler.
+        </div>
+        <div class="ws-roles">
+          <span>Roller:</span>
+          Frida Kahlo · Milton Friedman · Karl Marx · Adam Smith · John Maynard Keynes · Franklin D. Roosevelt · Hannah Arendt · Martin Luther King Jr. · Ayn Rand · Rosa Luxemburg · Che Guevara · Friedrich Nietzsche · Malala Yousafzai · George Orwell · Eleanor Roosevelt · Friedrich Hayek · Elon Musk · Daron Acemoğlu · Nelson Mandela · Yuval Noah Harari · Friedrich Engels
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- İYİ BİLMEK -->
+<section id="bilgi" class="section">
+  <div class="section-head">
+    <span class="eyebrow">04 — pratik bilgi</span>
+    <h2 class="section-title">İyi <em>bilmek.</em></h2>
+    <p class="section-desc">
+      Etkinlik öncesi ve sırasında sıkça merak edilenler. Daha fazla soru için
+      <a href="mailto:derelidusuncehekatlonu@gmail.com" style="color:var(--accent);text-decoration:underline;">derelidusuncehekatlonu@gmail.com</a>.
+    </p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">⌒</div>
+      <h3>Kıyafet kuralı yok</h3>
+      <p>
+        Resmi bir dress code uygulamıyoruz. Katılımcıların yalnızca bir <em>okul
+        etkinliğine uygun</em> şekilde, aşırıya kaçmadan giyinmeleri yeterlidir.
+        Kendini iyi hissettiğin kıyafetle gel.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">★</div>
+      <h3>Ödülleri etkileyen faktörler</h3>
+      <p>
+        Hekatlon Kurulu, kıyaslama yapmak için 12 maddelik bir <em>kriter listesi</em>
+        kullanır. Her madde puana etki eder; bazıları katlamalı.
+      </p>
+      <a href="#oduller" class="info-link">Tam listeyi gör <span>↓</span></a>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">✎</div>
+      <h3>Hazırlık</h3>
+      <p>
+        Kabul mektubuyla birlikte size atölye <em>çalışma kağıdı</em> ve
+        rolünüzün adı iletilir. Etkinliğe gelmeden önce kendi rolünüzü ve atölye
+        gündem maddelerini araştırmanız beklenir.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">◉</div>
+      <h3>Sertifika</h3>
+      <p>
+        Etkinliğe katılan her öğrenciye <em>katılım sertifikası</em> verilir.
+        Sertifika için açılış ve kapanış seremonileri ile atölyenin tüm
+        oturumlarına katılım şarttır.
+      </p>
+    </div>
+  </div>
+
+  <!-- ÖDÜL KRİTERLERİ -->
+  <div id="oduller" class="awards">
+    <div class="awards-head">
+      <span class="awards-eyebrow">★ ödül kriterleri</span>
+      <h3 class="awards-title">Ödülleri etkileyen 12 faktör.</h3>
+      <p class="awards-desc">
+        Hekatlon Kurulu, atölye ve katılımcı ödüllerini aşağıdaki maddeler
+        üzerinden değerlendirir. Her madde puana etki eder; <strong>+++</strong>
+        ile <strong>–––</strong> arasındaki ağırlık katlamalıdır.
+      </p>
+    </div>
+
+    <div class="awards-cols">
+      <!-- POSITIVE -->
+      <div class="awards-col pos">
+        <span class="awards-col-label">artılar</span>
+        <ul>
+          <li>
+            <span class="aw-badge p3">+++</span>
+            <div>
+              <strong>Gündem maddeleri hakkında yeterli miktarda konuşmak</strong>
+              <em>Olay çok konuşmak değil; doğru konuşup sonuç kağıdına yazabilmektir.</em>
+            </div>
+          </li>
+          <li>
+            <span class="aw-badge p3">+++</span>
+            <div><strong>Atölye tıkandığında çok farklı bir konu açmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge p2">++</span>
+            <div><strong>Rolüne uygun konuşmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge p2">++</span>
+            <div><strong>Sonuç kağıdına destek olmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge p2">++</span>
+            <div><strong>Klasikten uzak farklı argümanlara sahip olmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge p1">+</span>
+            <div><strong>Kıyafet prosedürüne uymak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge p1">+</span>
+            <div><strong>Güzel bir diksiyonla kolay not alınabilir konuşmak</strong></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- NEGATIVE -->
+      <div class="awards-col neg">
+        <span class="awards-col-label">eksiler</span>
+        <ul>
+          <li>
+            <span class="aw-badge n3">–––</span>
+            <div><strong>AI kullanmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge n1">–</span>
+            <div><strong>Argo, hakaret içeren konuşmalar yapmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge n1">–</span>
+            <div><strong>Rol gereği dışında bir grubu/topluluğu hedef alan konuşmalar</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge n1">–</span>
+            <div><strong>Oturumlara geç kalmak</strong></div>
+          </li>
+          <li>
+            <span class="aw-badge n1">–</span>
+            <div><strong>Rol görüş metnini atmamak ya da geç atmak</strong></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="section">
+  <div class="section-head">
+    <span class="eyebrow">05 — program</span>
+    <h2 class="section-title">İki gün, <em>on oturum.</em></h2>
+    <p class="section-desc">
+      Her oturum 40–90 dakika sürer. Açılış ve kapanış seremonileri konferans
+      salonunda; oturumlar atölyelerin kendi sınıflarında yapılır.
+    </p>
+  </div>
+
+  <div class="schedule">
+    <div class="day">
+      <div class="day-head">
+        <div class="day-pill">5 Mayıs · Salı</div>
+        <h3>Açılış &amp; İlk 6 Oturum</h3>
+      </div>
+      <ul class="timeline">
+        <li><span class="t-time">09:00</span><span class="t-dot"></span><div><h4>Karşılama</h4><p>Yaka kartları, rol kartları, kayıt masası.</p></div></li>
+        <li><span class="t-time">09:30</span><span class="t-dot"></span><div><h4>Açılış Seremonisi</h4><p>Konferans salonu — proje ekibi açılış konuşmaları.</p></div></li>
+        <li><span class="t-time">10:00</span><span class="t-dot"></span><div><h4>1. Oturum — Tanışma &amp; Hekatlon 101</h4><p>Atölye masalarında tanışma, kuralların anlatımı, rol dağıtımı.</p></div></li>
+        <li><span class="t-time">11:10</span><span class="t-dot"></span><div><h4>2. Oturum — Ortak Ürün Oluşturma</h4><p>Atölyenin ortak çözüm raporunun iskeleti çıkarılır.</p></div></li>
+        <li><span class="t-time">12:00</span><span class="t-dot"></span><div><h4>Öğle Arası</h4><p>Okul grubu konseri eşliğinde yemek.</p></div></li>
+        <li><span class="t-time">13:00</span><span class="t-dot"></span><div><h4>3. Oturum</h4><p>İlk gündem maddesi tartışılır — argümanlar masada.</p></div></li>
+        <li><span class="t-time">14:20</span><span class="t-dot"></span><div><h4>4. Oturum</h4><p>Eser analizi (Earth Song, Guernica, The Bus…) ve yorumlar.</p></div></li>
+        <li><span class="t-time">15:20</span><span class="t-dot"></span><div><h4>5. Oturum</h4><p>İkinci tur tartışma — karşı argümanlar, dilemma testleri.</p></div></li>
+        <li><span class="t-time">16:30</span><span class="t-dot"></span><div><h4>6. Oturum</h4><p>Aktivite saati: senaryo yönetimi / Duygu Grafiği / Refah Merdiveni.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="day-head">
+        <div class="day-pill">6 Mayıs · Çarşamba</div>
+        <h3>Sentez, Sonuç Kağıdı &amp; Kapanış</h3>
+      </div>
+      <ul class="timeline">
+        <li><span class="t-time">09:30</span><span class="t-dot"></span><div><h4>7. Oturum</h4><p>Önceki gün biriken fikirler özetlenir, çözüm yönü belirlenir.</p></div></li>
+        <li><span class="t-time">10:50</span><span class="t-dot"></span><div><h4>8. Oturum</h4><p>Sonuç kağıdı yazımı başlar — her madde için somut öneri.</p></div></li>
+        <li><span class="t-time">12:00</span><span class="t-dot"></span><div><h4>Öğle Arası</h4><p>Diğer atölyelerden katılımcılarla ağ kurma.</p></div></li>
+        <li><span class="t-time">13:00</span><span class="t-dot"></span><div><h4>9. Oturum</h4><p>Sanatsal/yaratıcı ürün oluşturma — maskeler, kolajlar, sergi.</p></div></li>
+        <li><span class="t-time">14:10</span><span class="t-dot"></span><div><h4>10. Oturum</h4><p>Sonuç kağıdının son hali — danışman değerlendirmesi.</p></div></li>
+        <li><span class="t-time">15:15</span><span class="t-dot"></span><div><h4>Kurul Kontrolü &amp; Oryantasyon</h4><p>Hekatlon Kurulu sonuç kağıtlarını inceler.</p></div></li>
+        <li><span class="t-time">15:35</span><span class="t-dot"></span><div><h4>Kapanış Seremonisi</h4><p>Sertifika takdimi, ödüller, teşekkür konuşmaları.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EKİP -->
+<section id="ekip" class="section">
+  <div class="section-head">
+    <span class="eyebrow">06 — ekip</span>
+    <h2 class="section-title">Proje <em>yürütme kurulu.</em></h2>
+    <p class="section-desc">
+      Dereli Düşünce Hekatlonu, Muammer Dereli Fen Lisesi'nin üç danışman öğretmeni
+      ve beş 11. sınıf öğrencisinin yürüttüğü bir gönüllülük projesi. Etkinlik
+      Kocaeli İl ve İzmit İlçe Millî Eğitim Müdürlükleri tarafından desteklenmektedir.
+    </p>
+  </div>
+
+  <h4 class="team-section-label">Danışman Öğretmenler</h4>
+  <div class="team">
+    <div class="member">
+      <div class="m-photo" style="--c1:#ff7a59;--c2:#ffb86c;">MB</div>
+      <h4>Mehtap Baran</h4>
+      <p class="m-role">Felsefe · Akademik Danışman</p>
+      <p class="m-bio">Projenin akademik rehberliğini ve onay süreçlerini yürütüyor. Atölye konularının felsefi temellerinden sorumlu.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#a78bfa;--c2:#f0abfc;">TÇ</div>
+      <h4>Tuğba Çolak</h4>
+      <p class="m-role">İngilizce · Akademik Danışman</p>
+      <p class="m-bio">Çevre &amp; İklim Krizi atölyesinin İngilizce yürütümünden ve katılımcı dil rehberliğinden sorumlu.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#f472b6;--c2:#fda4af;">NT</div>
+      <h4>Neriman Tüfekçi</h4>
+      <p class="m-role">Resim · Sanat Danışmanı</p>
+      <p class="m-bio">Atölyelerde incelenen sanat eserleri ve katılımcıların sanatsal çıktıları (maskeler, kolajlar, sergi) onun rehberliğinde.</p>
+    </div>
+  </div>
+
+  <h4 class="team-section-label">Genel Kurul</h4>
+  <div class="team">
+    <div class="member">
+      <div class="m-photo" style="--c1:#22d3ee;--c2:#67e8f9;">EK</div>
+      <h4>Ece Karanlık</h4>
+      <p class="m-role">11. Sınıf · Genel Kurul</p>
+      <p class="m-bio">Muammer Dereli Fen Lisesi.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#84cc16;--c2:#bef264;">ZA</div>
+      <h4>Zeynep Eda Atalık</h4>
+      <p class="m-role">11. Sınıf · Genel Kurul</p>
+      <p class="m-bio">Muammer Dereli Fen Lisesi.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#fbbf24;--c2:#fde68a;">FA</div>
+      <h4>Fatma Nazlı Ay</h4>
+      <p class="m-role">11. Sınıf · Genel Kurul</p>
+      <p class="m-bio">Muammer Dereli Fen Lisesi.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#60a5fa;--c2:#93c5fd;">İK</div>
+      <h4>İnci Kanbur</h4>
+      <p class="m-role">11. Sınıf · Genel Kurul</p>
+      <p class="m-bio">Muammer Dereli Fen Lisesi.</p>
+    </div>
+    <div class="member">
+      <div class="m-photo" style="--c1:#fb7185;--c2:#fca5a5;">Mİ</div>
+      <h4>Muhammed Ali İnce</h4>
+      <p class="m-role">11. Sınıf · Genel Kurul</p>
+      <p class="m-bio">Muammer Dereli Fen Lisesi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KARELER / ARŞİV -->
+<section id="kareler" class="section archive">
+  <div class="section-head">
+    <span class="eyebrow">07 — kareler</span>
+    <h2 class="section-title">Etkinlik <em>arşivi.</em></h2>
+    <p class="section-desc">
+      Geçmiş edisyonlardan fotoğraflar, sonuç raporları, atölye özetleri ve
+      katılımcı listeleri. Her edisyon kendi sayfasında saklanır.
+    </p>
+  </div>
+
+  <!-- Year selector -->
+  <div class="archive-tabs">
+    <button class="archive-tab active" data-year="2026">
+      <span class="at-num">01</span>
+      <span class="at-info">
+        <strong>2026</strong>
+        <em>5–6 Mayıs · İzmit</em>
+      </span>
+    </button>
+    <button class="archive-tab disabled" disabled>
+      <span class="at-num">02</span>
+      <span class="at-info">
+        <strong>2027</strong>
+        <em>yakında</em>
+      </span>
+    </button>
+    <button class="archive-tab disabled" disabled>
+      <span class="at-num">03</span>
+      <span class="at-info">
+        <strong>2028</strong>
+        <em>yakında</em>
+      </span>
+    </button>
+    <button class="archive-tab disabled" disabled>
+      <span class="at-num">04</span>
+      <span class="at-info">
+        <strong>2029</strong>
+        <em>yakında</em>
+      </span>
+    </button>
+  </div>
+
+  <!-- 2026 PANEL -->
+  <div class="archive-panel active" data-panel="2026">
+
+    <!-- 1. PHOTOS -->
+    <div class="archive-block">
+      <div class="block-head">
+        <h3 class="block-h">Kareler</h3>
+        <span class="block-note">Fotoğraflar etkinlik sonrası buraya yüklenecektir.</span>
+      </div>
+      <div class="photo-grid">
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+        <div class="photo-cell ph"><span>📷</span></div>
+      </div>
+    </div>
+
+    <!-- 2. ÇALIŞMA KAĞITLARI -->
+    <div class="archive-block">
+      <div class="block-head">
+        <h3 class="block-h">Çalışma Kağıtları</h3>
+        <span class="block-note">Etkinlik öncesi katılımcılarla paylaşılan atölye hazırlık dokümanları.</span>
+      </div>
+      <div class="docs-list">
+        <a class="doc-item" data-color="lime" href="docs/cevre-iklim-study-guide.pdf" target="_blank">
+          <span class="doc-num">01</span>
+          <div class="doc-info">
+            <h4>Environmental &amp; Climate Crisis <em>— Study Guide</em></h4>
+            <p>Agenda items, featured works and roles for the English-language workshop.</p>
+          </div>
+          <span class="doc-tag open">PDF · indir</span>
+        </a>
+        <a class="doc-item" data-color="amber" href="docs/savas-goc-calisma-kagidi.docx" target="_blank">
+          <span class="doc-num">02</span>
+          <div class="doc-info">
+            <h4>Savaş &amp; Göç — Çalışma Kağıdı</h4>
+            <p>Gündem maddeleri, Guernica analizi ve ülke yönetimi senaryosu hazırlık metni.</p>
+          </div>
+          <span class="doc-tag open">DOCX · indir</span>
+        </a>
+        <a class="doc-item" data-color="violet" href="docs/gelecek-kaygisi-calisma-kagidi.docx" target="_blank">
+          <span class="doc-num">03</span>
+          <div class="doc-info">
+            <h4>Gelecek Kaygısı — Çalışma Kağıdı</h4>
+            <p>YZ, kapitalizm/sosyalizm ve Duygu Grafiği Deneyi hakkında detaylı bilgi.</p>
+          </div>
+          <span class="doc-tag open">DOCX · indir</span>
+        </a>
+        <a class="doc-item" data-color="pink" href="docs/toplumsal-kulturel-calisma-kagidi.pdf" target="_blank">
+          <span class="doc-num">04</span>
+          <div class="doc-info">
+            <h4>Toplumsal &amp; Kültürel Sorunlar — Çalışma Kağıdı</h4>
+            <p>Kutuplaşma, kimlik, eğitim eşitsizliği ve insan hakları üzerine hazırlık.</p>
+          </div>
+          <span class="doc-tag open">PDF · indir</span>
+        </a>
+        <a class="doc-item" data-color="cyan" href="docs/ekonomik-esitsizlikler-calisma-kagidi.pdf" target="_blank">
+          <span class="doc-num">05</span>
+          <div class="doc-info">
+            <h4>Ekonomik Eşitsizlikler — Çalışma Kağıdı</h4>
+            <p>Küresel gelir dağılımı, sömürgecilik ve Refah Merdiveni etkinliği.</p>
+          </div>
+          <span class="doc-tag open">PDF · indir</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. SONUÇ KAĞITLARI -->
+    <div class="archive-block">
+      <div class="block-head">
+        <h3 class="block-h">Sonuç Kağıtları</h3>
+        <span class="block-note">Atölyelerin iki günün sonunda derlediği çözüm raporları.</span>
+      </div>
+      <div class="docs-list">
+        <a class="doc-item" data-color="lime">
+          <span class="doc-num">01</span>
+          <div class="doc-info">
+            <h4>Environmental &amp; Climate Crisis <em>(EN)</em></h4>
+            <p>Sustainability, climate adaptation and the role of high schoolers in environmental policy.</p>
+          </div>
+          <span class="doc-tag">yakında</span>
+        </a>
+        <a class="doc-item" data-color="amber">
+          <span class="doc-num">02</span>
+          <div class="doc-info">
+            <h4>Savaş &amp; Göç</h4>
+            <p>Çatışma sonrası devletlerin yeniden inşası ve göçmen politikalarına dair öneriler.</p>
+          </div>
+          <span class="doc-tag">yakında</span>
+        </a>
+        <a class="doc-item" data-color="violet">
+          <span class="doc-num">03</span>
+          <div class="doc-info">
+            <h4>Gelecek Kaygısı</h4>
+            <p>Yapay zekâ çağında bireyin özerkliği ve gençliğin gelecek beklentisi.</p>
+          </div>
+          <span class="doc-tag">yakında</span>
+        </a>
+        <a class="doc-item" data-color="pink">
+          <span class="doc-num">04</span>
+          <div class="doc-info">
+            <h4>Toplumsal &amp; Kültürel Sorunlar</h4>
+            <p>Eşitsizlik, kutuplaşma ve adalete erişim üzerine somut çözüm önerileri.</p>
+          </div>
+          <span class="doc-tag">yakında</span>
+        </a>
+        <a class="doc-item" data-color="cyan">
+          <span class="doc-num">05</span>
+          <div class="doc-info">
+            <h4>Ekonomik Eşitsizlikler</h4>
+            <p>Küresel gelir dağılımı, sömürgeciliğin modern biçimleri ve mali yaptırım politikaları.</p>
+          </div>
+          <span class="doc-tag">yakında</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. ATÖLYE ÖZETLERİ + LİDERLER (foto alanlı) -->
+    <div class="archive-block">
+      <div class="block-head">
+        <h3 class="block-h">Atölyeler &amp; Liderler</h3>
+        <span class="block-note">Edition 01'in beş atölyesi ve atölye liderleri.</span>
+      </div>
+      <div class="ws-arch-grid">
+
+        <article class="wsa" data-color="lime">
+          <a class="wsa-photo" href="img/atolye-01-cevre.jpeg" target="_blank">
+            <img src="img/atolye-01-cevre.jpeg" alt="Environmental &amp; Climate Crisis atölyesi" loading="lazy" />
+          </a>
+          <div class="wsa-body">
+            <span class="wsa-num">01 · in english</span>
+            <h4>Environmental &amp; Climate Crisis</h4>
+            <p>Earth Song + Ice Watch · 7 agenda items · conducted in English.</p>
+            <div class="wsa-leaders">
+              <span class="wsa-leaders-label">Workshop Leaders</span>
+              <p class="wsa-leaders-names">Defne Karaca · Esma Elif Duman · Defne Orcan</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wsa" data-color="amber">
+          <a class="wsa-photo" href="img/atolye-02-savas.jpeg" target="_blank">
+            <img src="img/atolye-02-savas.jpeg" alt="Savaş ve Göç atölyesi" loading="lazy" />
+          </a>
+          <div class="wsa-body">
+            <span class="wsa-num">02 · jeopolitik</span>
+            <h4>Savaş &amp; Göç</h4>
+            <p>Guernica · 6 gündem · "Dünyayı Fethet" bilgi yarışması.</p>
+            <div class="wsa-leaders">
+              <span class="wsa-leaders-label">Atölye Liderleri</span>
+              <p class="wsa-leaders-names">Serra Eygi Şener · Ahmet Artun Koç · İrem Ece Ocak</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wsa" data-color="violet">
+          <a class="wsa-photo" href="img/atolye-03-gelecek.jpeg" target="_blank">
+            <img src="img/atolye-03-gelecek.jpeg" alt="Gelecek Kaygısı atölyesi" loading="lazy" />
+          </a>
+          <div class="wsa-body">
+            <span class="wsa-num">03 · birey &amp; toplum</span>
+            <h4>Gelecek Kaygısı</h4>
+            <p>Hayvan Çiftliği (Orwell) · 7 gündem · Satranç Etkinliği.</p>
+            <div class="wsa-leaders">
+              <span class="wsa-leaders-label">Atölye Liderleri</span>
+              <p class="wsa-leaders-names">Nergis Talay · Ömer Zahid Başer · Fatma Ayça Karacakurt</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wsa" data-color="pink">
+          <a class="wsa-photo" href="img/atolye-04-kulturel.jpeg" target="_blank">
+            <img src="img/atolye-04-kulturel.jpeg" alt="Toplumsal ve Kültürel Sorunlar atölyesi" loading="lazy" />
+          </a>
+          <div class="wsa-body">
+            <span class="wsa-num">04 · toplum</span>
+            <h4>Toplumsal &amp; Kültürel Sorunlar</h4>
+            <p>F. Laso + Barbie (2023) · 5 gündem · adalet ve eşitlik tartışmaları.</p>
+            <div class="wsa-leaders">
+              <span class="wsa-leaders-label">Atölye Liderleri</span>
+              <p class="wsa-leaders-names">Mert Onur Şenol · Duru Yargıcı · Zeynep Parmak</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wsa" data-color="cyan">
+          <a class="wsa-photo" href="img/atolye-05-ekonomik.jpeg" target="_blank">
+            <img src="img/atolye-05-ekonomik.jpeg" alt="Ekonomik Eşitsizlikler atölyesi" loading="lazy" />
+          </a>
+          <div class="wsa-body">
+            <span class="wsa-num">05 · ekonomi</span>
+            <h4>Ekonomik Eşitsizlikler</h4>
+            <p>Parazit (2019) + The Bus (Frida Kahlo) · 5 gündem · Refah Merdiveni.</p>
+            <div class="wsa-leaders">
+              <span class="wsa-leaders-label">Atölye Liderleri</span>
+              <p class="wsa-leaders-names">Işıl Nil Güler · Utku Efe Alkan · Zümra Karahan</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 5. EDITION EKİBİ -->
+    <div class="archive-block">
+      <div class="block-head">
+        <h3 class="block-h">Edition 01 Ekibi</h3>
+        <span class="block-note">Etkinliği baştan sona ayakta tutan kurul ve alt ekipler.</span>
+      </div>
+      <div class="archive-team big">
+        <div class="at-group">
+          <span class="at-grp-label">Danışman Öğretmenler</span>
+          <ul>
+            <li><strong>Mehtap Baran</strong> · Felsefe</li>
+            <li><strong>Tuğba Çolak</strong> · İngilizce</li>
+            <li><strong>Neriman Tüfekçi</strong> · Resim</li>
+          </ul>
+        </div>
+        <div class="at-group">
+          <span class="at-grp-label">Genel Kurul · 5 öğrenci</span>
+          <ul>
+            <li><strong>Muhammed Ali İnce</strong></li>
+            <li><strong>Fatma Nazlı Ay</strong></li>
+            <li><strong>İnci Kanbur</strong></li>
+            <li><strong>Zeynep Eda Atalık</strong></li>
+            <li><strong>Ece Karanlık</strong></li>
+          </ul>
+        </div>
+        <div class="at-group wide">
+          <span class="at-grp-label">Atölye Liderleri · 15 öğrenci (3/atölye)</span>
+          <ul class="cols-2">
+            <li><strong>Mert Onur Şenol</strong></li>
+            <li><strong>Zeynep Parmak</strong></li>
+            <li><strong>Duru Yargıcı</strong></li>
+            <li><strong>Defne Karaca</strong></li>
+            <li><strong>Defne Orcan</strong></li>
+            <li><strong>Esma Elif Duman</strong></li>
+            <li><strong>Işıl Nil Güler</strong></li>
+            <li><strong>Zümra Karahan</strong></li>
+            <li><strong>Utku Efe Alkan</strong></li>
+            <li><strong>Fatma Ayça Karacakurt</strong></li>
+            <li><strong>Ömer Zahid Başer</strong></li>
+            <li><strong>Nergis Talay</strong></li>
+            <li><strong>İrem Ece Ocak</strong></li>
+            <li><strong>Ahmet Artun Koç</strong></li>
+            <li><strong>Serra Eygi Şener</strong></li>
+          </ul>
+        </div>
+        <div class="at-group">
+          <span class="at-grp-label">Halkla İlişkiler</span>
+          <ul>
+            <li><strong>Efe Kaan Aydemir</strong></li>
+            <li><strong>Derin Ceylan</strong></li>
+            <li><strong>Ecrin Arslan</strong></li>
+            <li><strong>Şevval Nigiz</strong></li>
+          </ul>
+        </div>
+        <div class="at-group">
+          <span class="at-grp-label">Konser Ekibi</span>
+          <ul>
+            <li><strong>Şebnem Ece Akçay</strong></li>
+            <li><strong>Ahmet Enes İlhan</strong></li>
+            <li><strong>İbrahim Umut Baki</strong></li>
+            <li><strong>Bade Minel Banabak</strong></li>
+            <li><strong>Alperen Eser</strong></li>
+          </ul>
+        </div>
+        <div class="at-group small">
+          <span class="at-grp-label">Sosyal Medya</span>
+          <ul>
+            <li><strong>İpek Korkut</strong></li>
+          </ul>
+          <span class="at-grp-label" style="margin-top: 18px;">Sanat Asistanı</span>
+          <ul>
+            <li><strong>Ela Karaoluk</strong></li>
+          </ul>
+          <span class="at-grp-label" style="margin-top: 18px;">Akademik Asistan</span>
+          <ul>
+            <li><strong>Yiğit Kaan Gürbüz</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- İLETİŞİM / KAPALI -->
+<section id="iletisim" class="cta">
+  <div class="cta-inner">
+    <span class="cta-badge">başvurular kapandı</span>
+    <h2>Bu yılın koltukları doldu.</h2>
+    <p>
+      Dereli Düşünce Hekatlonu '26 başvuru süreci tamamlanmıştır. Seçilen
+      katılımcılara e-posta yoluyla atölyeleri ve rolleri bildirilmiştir.
+      Bir sonraki edisyondan haberdar olmak istersen bize aşağıdaki
+      kanallardan ulaşabilirsin.
+    </p>
+    <div class="cta-actions">
+      <a href="mailto:derelidusuncehekatlonu@gmail.com" class="btn-primary big">E-posta ile yaz</a>
+      <a href="https://instagram.com/derelidusuncehekatlonu" target="_blank" rel="noopener" class="btn-ghost big">Instagram'da takip et</a>
+    </div>
+    <div class="cta-meta">
+      <span>📍 Muammer Dereli Fen Lisesi · İzmit / Kocaeli</span>
+      <span>📅 5–6 Mayıs 2026</span>
+      <span>💬 derelidusuncehekatlonu@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAYDAŞLAR -->
+<section class="partners">
+  <div class="partners-inner">
+    <span class="partners-label">Proje Paydaşları</span>
+    <div class="partners-list">
+      <div class="partner">Kocaeli İl Millî Eğitim Müdürlüğü</div>
+      <div class="partner-sep">◇</div>
+      <div class="partner">İzmit İlçe Millî Eğitim Müdürlüğü</div>
+      <div class="partner-sep">◇</div>
+      <div class="partner">Muammer Dereli Fen Lisesi Müdürlüğü</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <a href="#top" class="nav-logo big">
+        <span class="logo-mark">◣</span>
+        dereli<span class="accent">.hekatlon</span>
+      </a>
+      <p class="foot-tag">Muammer Dereli Fen Lisesi'nden büyüyen bir düşünce alanı.</p>
+    </div>
+    <div>
+      <h5>Site</h5>
+      <ul>
+        <li><a href="#hackathon">Hekatlon nedir?</a></li>
+        <li><a href="#atolyeler">Atölyeler</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#ekip">Ekip</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>İletişim</h5>
+      <ul>
+        <li><a href="mailto:derelidusuncehekatlonu@gmail.com">derelidusuncehekatlonu@gmail.com</a></li>
+        <li><a href="https://instagram.com/derelidusuncehekatlonu" target="_blank" rel="noopener">@derelidusuncehekatlonu</a></li>
+        <li><a href="mailto:mehtap.baran@hotmail.com">F. Mehtap Baran (danışman)</a></li>
+        <li><a href="mailto:tugbacolakmdereli@gmail.com">Tuğba Çolak (danışman)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Bir sonraki edisyon</h5>
+      <p class="foot-tag">Edition 02 duyuruları için bültenimize katıl.</p>
+      <form class="news" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ kaydedildi';">
+        <input type="email" placeholder="e-posta adresin" required />
+        <button type="submit">Katıl</button>
+      </form>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Dereli Düşünce Hekatlonu · Muammer Dereli Fen Lisesi</span>
+    <span>KİM NE DER? — Bir grup liselinin gönüllü çalışmasıdır.</span>
+  </div>
+</footer>
+
+<script src="apply-edits.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
