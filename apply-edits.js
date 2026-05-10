@@ -1,8 +1,10 @@
-/* apply-edits.js — runs on index.html, applies localStorage overrides */
+/* apply-edits.js — runs on index.html, applies edits from server with localStorage cache */
 (function () {
   "use strict";
 
   const STORE_KEY = "hekatlonEdits";
+  const ETAG_KEY = "hekatlonEditsEtag";
+  const API_URL = "/api/edits";
 
   function getEdits() {
     try {
@@ -13,7 +15,16 @@
     }
   }
 
-  // Synchronous: set countdown overrides BEFORE script.js initializes
+  function setEditsCache(obj, etag) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+      if (etag) localStorage.setItem(ETAG_KEY, etag);
+    } catch (e) {
+      console.warn("[apply-edits] cache write failed", e);
+    }
+  }
+
+  // Synchronous: set countdown overrides from cache BEFORE script.js initializes
   (function preInit() {
     const edits = getEdits();
     if (edits["countdown.startDate"]) window.__hekStart = edits["countdown.startDate"];
@@ -103,10 +114,83 @@
       case "items":
         setItems(el, value, action.template);
         break;
+      case "image-cell":
+        setImageCell(el, value);
+        break;
+      case "kareler-grid":
+        setKarelerGrid(el, value);
+        break;
       default:
         if (type && type.startsWith("attr:")) {
           setAttr(el, type.slice(5), value);
         }
+    }
+  }
+
+  function setImageCell(el, value) {
+    if (!el) return;
+    if (!value || !String(value).trim()) {
+      el.classList.add("ph");
+      el.innerHTML = '<span>📷</span>';
+      return;
+    }
+    el.classList.remove("ph");
+    const safe = String(value).replace(/"/g, '&quot;');
+    el.innerHTML = `<img src="${safe}" alt="" loading="lazy" />`;
+  }
+
+  function setKarelerGrid(el, items) {
+    if (!el) return;
+    if (!Array.isArray(items)) return;
+    if (items.length === 0) return; // keep HTML default (placeholders)
+
+    const PER_PAGE = 10;
+    const pages = Math.ceil(items.length / PER_PAGE);
+
+    function cellHtml(url, hidden) {
+      const hideStyle = hidden ? ' style="display:none;"' : '';
+      if (!url || !String(url).trim()) {
+        return '<div class="photo-cell ph"' + hideStyle + '><span>📷</span></div>';
+      }
+      const safe = String(url).replace(/"/g, '&quot;');
+      return '<div class="photo-cell"' + hideStyle + '><img src="' + safe + '" alt="" loading="lazy" /></div>';
+    }
+
+    const cellsHtml = items.map(function (it, i) {
+      const url = it && typeof it === "object" ? (it.photo || "") : (it || "");
+      return cellHtml(url, Math.floor(i / PER_PAGE) !== 0);
+    }).join("");
+
+    let pagerHtml = "";
+    if (pages > 1) {
+      pagerHtml =
+        '<div class="kareler-pager" style="grid-column:1/-1;display:flex;justify-content:center;gap:14px;align-items:center;margin-top:1rem;font-family:var(--font-display, inherit);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;">' +
+        '<button type="button" class="kp-prev" disabled style="background:transparent;border:1px solid var(--line, #2a2a2a);color:inherit;padding:6px 14px;cursor:pointer;border-radius:6px;font:inherit;">←</button>' +
+        '<span class="kp-info" style="font-variant-numeric:tabular-nums;">1 / ' + pages + '</span>' +
+        '<button type="button" class="kp-next" style="background:transparent;border:1px solid var(--line, #2a2a2a);color:inherit;padding:6px 14px;cursor:pointer;border-radius:6px;font:inherit;">→</button>' +
+        '</div>';
+    }
+
+    el.innerHTML = cellsHtml + pagerHtml;
+
+    if (pages > 1) {
+      let cur = 0;
+      const cellsList = Array.prototype.slice.call(el.querySelectorAll(".photo-cell"));
+      const prev = el.querySelector(".kp-prev");
+      const next = el.querySelector(".kp-next");
+      const info = el.querySelector(".kp-info");
+      function show(p) {
+        cur = Math.max(0, Math.min(pages - 1, p));
+        cellsList.forEach(function (c, i) {
+          c.style.display = Math.floor(i / PER_PAGE) === cur ? "" : "none";
+        });
+        if (info) info.textContent = (cur + 1) + " / " + pages;
+        if (prev) prev.disabled = cur === 0;
+        if (next) next.disabled = cur === pages - 1;
+      }
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      show(0);
     }
   }
 
@@ -266,6 +350,10 @@
         { key: `arch.ws${i}.photo`,   type: "attr:src", selector: `.ws-arch-grid .wsa:nth-child(${i}) .wsa-photo img` },
       ]),
 
+      // KARELER — 2026 panel photo grid (dynamic items list, default 10 placeholders)
+      { key: "kareler.2026.list", type: "kareler-grid",
+        selector: '.archive-panel[data-panel="2026"] .photo-grid' },
+
       // CTA
       { key: "cta.badge",  type: "text", selector: ".cta-badge" },
       { key: "cta.title",  type: "html", selector: ".cta h2" },
@@ -284,6 +372,33 @@
       { key: "footer.tag",      type: "html", selector: ".footer .foot-grid > div:first-child .foot-tag" },
       { key: "footer.bottom1",  type: "text", selector: ".foot-bottom span:nth-child(1)" },
       { key: "footer.bottom2",  type: "text", selector: ".foot-bottom span:nth-child(2)" },
+
+      // RESULTS (Sonuçlar)
+      { key: "results.eyebrow", type: "text", selector: "#sonuclar .eyebrow" },
+      { key: "results.title",   type: "html", selector: "#sonuclar .section-title" },
+      { key: "results.desc",    type: "html", selector: "#sonuclar .section-desc" },
+      ...[1,2,3,4,5].flatMap(i => [
+        { key: `results.ws${i}.heading`, type: "text", selector: `#sonuclar .result-block[data-ws="${i}"] .result-heading` },
+        {
+          key: `results.ws${i}.files`,
+          type: "items",
+          selector: `#sonuclar .result-block[data-ws="${i}"] .result-files`,
+          template: (it) => {
+            const url = String(it.file || "").trim();
+            if (!url) return "";
+            const safe = url.replace(/"/g, "&quot;");
+            const isPdf = /\.pdf(\?|$)/i.test(url);
+            const filename = (url.split("/").pop() || "dosya").replace(/^\d+-[a-f0-9]+-/, "");
+            const name = (it.name || filename).toString().replace(/[<>]/g, "");
+            const caption = it.caption ? `<em>${it.caption.toString().replace(/[<>]/g, "")}</em>` : "";
+            if (isPdf) {
+              return `<a class="result-doc result-pdf" href="${safe}" target="_blank" rel="noopener"><span class="rd-icon">📄</span><div class="rd-info"><strong>${name}</strong>${caption}</div><span class="rd-tag">PDF · indir</span></a>`;
+            } else {
+              return `<a class="result-doc result-img" href="${safe}" target="_blank" rel="noopener"><span class="rd-thumb"><img src="${safe}" alt="" loading="lazy" /></span><div class="rd-info"><strong>${name}</strong>${caption}</div><span class="rd-tag">Görsel · aç</span></a>`;
+            }
+          },
+        },
+      ]),
     ];
   }
 
@@ -302,12 +417,51 @@
     }
   }
 
+  // Fast path: apply cached edits immediately (synchronous after DOM ready)
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", applyAll);
   } else {
     applyAll();
   }
 
+  // Slow path: fetch latest from server, refresh cache, re-apply
+  async function fetchAndApply() {
+    try {
+      const cachedEtag = localStorage.getItem(ETAG_KEY);
+      const headers = {};
+      if (cachedEtag) headers["If-None-Match"] = cachedEtag;
+      const res = await fetch(API_URL, { headers, cache: "no-store" });
+      if (res.status === 304) return;
+      if (!res.ok) {
+        console.warn("[apply-edits] fetch failed:", res.status);
+        return;
+      }
+      const data = await res.json();
+      const newEtag = res.headers.get("ETag");
+      const cur = getEdits();
+      if (JSON.stringify(cur) === JSON.stringify(data)) {
+        if (newEtag) localStorage.setItem(ETAG_KEY, newEtag);
+        return;
+      }
+      setEditsCache(data, newEtag);
+      // Re-apply edits with server data (overwrites cached version)
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyAll, { once: true });
+      } else {
+        applyAll();
+      }
+    } catch (e) {
+      console.warn("[apply-edits] server fetch failed (offline?):", e.message);
+    }
+  }
+  // Don't block initial render — fetch after first paint
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(fetchAndApply, 100));
+  } else {
+    setTimeout(fetchAndApply, 100);
+  }
+
   // Expose for admin panel iframe communication
   window.__hekApplyEdits = applyAll;
+  window.__hekFetchAndApply = fetchAndApply;
 })();

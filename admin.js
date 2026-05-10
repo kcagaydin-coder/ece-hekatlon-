@@ -18,14 +18,208 @@
   }[c]));
 
   /* ────────── state ────────── */
+  const ETAG_KEY = "hekatlonEditsEtag";
+  const API_URL = "/api/edits";
   let edits = {};
+  let currentEtag = localStorage.getItem(ETAG_KEY) || null;
+  let serverSyncTimer = null;
+  let lastServerSyncOk = true;
   try { edits = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
   catch (e) { edits = {}; }
+
+  /* ────────── AUTH (custom session cookie) ────────── */
+  const loginOverlay = document.getElementById("login-overlay");
+  const loginForm = document.getElementById("login-form");
+  const loginUsername = document.getElementById("login-username");
+  const loginPassword = document.getElementById("login-password");
+  const loginError = document.getElementById("login-error");
+  const loginSubmit = document.getElementById("login-submit");
+
+  function showLogin(msg) {
+    if (loginOverlay) loginOverlay.style.display = "flex";
+    if (loginError) loginError.textContent = msg || "";
+    if (loginUsername && !loginUsername.value) loginUsername.focus();
+  }
+  function hideLogin() {
+    if (loginOverlay) loginOverlay.style.display = "none";
+    if (loginError) loginError.textContent = "";
+    if (loginPassword) loginPassword.value = "";
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = (loginUsername.value || "").trim();
+      const password = loginPassword.value || "";
+      if (!username || !password) return;
+      loginError.textContent = "";
+      loginSubmit.disabled = true;
+      const oldText = loginSubmit.textContent;
+      loginSubmit.textContent = "Giriş yapılıyor…";
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          loginError.textContent = res.status === 401
+            ? "Kullanıcı adı veya şifre hatalı"
+            : (data.error || ("Hata: " + res.status));
+          return;
+        }
+        hideLogin();
+        await initFromServer();
+      } catch (err) {
+        loginError.textContent = "Bağlantı hatası: " + err.message;
+      } finally {
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = oldText;
+      }
+    });
+  }
+
+  const logoutBtn = document.getElementById("btn-logout");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      if (!confirm("Çıkış yapılsın mı?")) return;
+      try {
+        await fetch("/api/logout", { method: "POST" });
+      } catch (_) {}
+      // Clear local state
+      localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(ETAG_KEY);
+      edits = {};
+      currentEtag = null;
+      showLogin("Çıkış yapıldı.");
+    });
+  }
+
+  // Try to load latest from server on init (so admin sees what visitors see)
+  async function initFromServer() {
+    try {
+      // First check if we have a valid session
+      const meRes = await fetch("/api/me", { cache: "no-store" });
+      if (meRes.status === 401) {
+        showLogin();
+        return;
+      }
+      hideLogin();
+
+      const res = await fetch(API_URL, { cache: "no-store" });
+      if (!res.ok) {
+        setSyncStatus("error");
+        return;
+      }
+      const data = await res.json();
+      const et = res.headers.get("ETag");
+      if (et) {
+        currentEtag = et;
+        localStorage.setItem(ETAG_KEY, et);
+      }
+      if (JSON.stringify(data) !== JSON.stringify(edits)) {
+        edits = data;
+        localStorage.setItem(STORE_KEY, JSON.stringify(edits));
+        if (typeof currentSection !== "undefined" && currentSection) renderFields(currentSection.fields);
+        if (typeof renderSidebar === "function") renderSidebar();
+        refreshPreview();
+        toast("Sunucudaki son hâl yüklendi", "success");
+      }
+      setSyncStatus("ok");
+    } catch (e) {
+      console.warn("[admin] initial server fetch failed:", e.message);
+      setSyncStatus("offline");
+    }
+  }
+  initFromServer();
 
   function saveState() {
     localStorage.setItem(STORE_KEY, JSON.stringify(edits));
     flashSaving();
     refreshPreview();
+    // Debounced server sync
+    clearTimeout(serverSyncTimer);
+    serverSyncTimer = setTimeout(syncToServer, 800);
+  }
+
+  async function syncToServer() {
+    setSyncStatus("syncing");
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (currentEtag) headers["If-Match"] = currentEtag;
+      const res = await fetch(API_URL, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(edits),
+      });
+      if (res.status === 401) {
+        setSyncStatus("auth");
+        toast("Oturum sona erdi — yeniden giriş", "error");
+        showLogin("Oturum süresi doldu, tekrar giriş yap.");
+        return;
+      }
+      if (res.status === 409) {
+        const data = await res.json();
+        const useServer = confirm(
+          "Başka bir editör değişiklik kaydetmiş. Sunucudakini yükleyip kendi değişikliklerini kaybetmek için TAMAM, kendi değişikliklerini zorla yazmak için İPTAL."
+        );
+        if (useServer) {
+          edits = data.current || {};
+          currentEtag = data.currentEtag;
+          localStorage.setItem(STORE_KEY, JSON.stringify(edits));
+          localStorage.setItem(ETAG_KEY, currentEtag);
+          if (currentSection) renderFields(currentSection.fields);
+          renderSidebar();
+          refreshPreview();
+          setSyncStatus("ok");
+        } else {
+          currentEtag = data.currentEtag;
+          syncToServer();
+        }
+        return;
+      }
+      if (!res.ok) {
+        setSyncStatus("error");
+        const errBody = await res.text().catch(() => "");
+        toast("Kayıt başarısız: " + res.status + " " + errBody.slice(0, 100), "error");
+        return;
+      }
+      const result = await res.json();
+      if (result.etag) {
+        currentEtag = result.etag;
+        localStorage.setItem(ETAG_KEY, currentEtag);
+      }
+      setSyncStatus("ok");
+      lastServerSyncOk = true;
+    } catch (e) {
+      console.warn("[admin] sync failed:", e.message);
+      setSyncStatus("offline");
+      lastServerSyncOk = false;
+    }
+  }
+
+  function setSyncStatus(state) {
+    const el = document.getElementById("save-status");
+    if (!el) return;
+    el.classList.remove("saving", "saved", "error", "offline", "auth");
+    const text = el.querySelector(".save-text");
+    if (state === "syncing") {
+      el.classList.add("saving");
+      if (text) text.textContent = "yayınlanıyor…";
+    } else if (state === "ok") {
+      el.classList.add("saved");
+      if (text) text.textContent = "yayında ✓";
+    } else if (state === "offline") {
+      el.classList.add("error");
+      if (text) text.textContent = "bağlantı yok ⚠";
+    } else if (state === "auth") {
+      el.classList.add("error");
+      if (text) text.textContent = "yetki yok ⚠";
+    } else if (state === "error") {
+      el.classList.add("error");
+      if (text) text.textContent = "hata ⚠";
+    }
   }
 
   function setEdit(key, value) {
@@ -452,9 +646,61 @@
             f(`arch.ws${i}.desc`,    `Atölye ${i} · özet`, "html", defs[i - 1].desc),
             f(`arch.ws${i}.leaders`, `Atölye ${i} · liderler (· ile ayrılmış)`, "text", defs[i - 1].leaders),
             f(`arch.ws${i}.leadersLabel`, `Atölye ${i} · liderler etiketi`, "text", i === 1 ? "Workshop Leaders" : "Atölye Liderleri"),
-            f(`arch.ws${i}.photo`,   `Atölye ${i} · fotoğraf URL`, "text", defs[i - 1].photo, "Yerel: img/dosya.jpg, Veya tam URL"),
+            f(`arch.ws${i}.photo`,   `Atölye ${i} · fotoğraf`, "image-url", defs[i - 1].photo, "Bilgisayardan dosya yükle veya bir URL yapıştır"),
           ];
         }),
+      ],
+    },
+    {
+      id: "kareler-2026", label: "Kareler · 2026 Fotoğraflar", icon: "📷",
+      desc: "Etkinlik arşivi fotoğraf grid'i. Varsayılan 10 placeholder. Daha fazla fotoğraf eklersen 10'arlı sayfalara bölünüp pagination çıkar. Az eklersen kalan slotlar placeholder kalır (en az kaç gösterileceği visitor index.html default'undan gelir).",
+      fields: [
+        {
+          key: "kareler.2026.list",
+          label: "Fotoğraflar (sırasıyla, boş bırakılabilir)",
+          type: "items",
+          itemFields: [
+            { key: "photo", label: "Fotoğraf", type: "image-url", full: true },
+          ],
+          defaultItem: { photo: "" },
+          default: [
+            { photo: "" }, { photo: "" }, { photo: "" }, { photo: "" }, { photo: "" },
+            { photo: "" }, { photo: "" }, { photo: "" }, { photo: "" }, { photo: "" },
+          ],
+          hint: "↑ Yükle ile dosyadan resim ekle, ya da URL yapıştır. + Yeni öğe ekle ile slot ekle, ✕ ile sil. Sıralamayı ↑↓ ile değiştir.",
+        },
+      ],
+    },
+    {
+      id: "results", label: "Sonuçlar", icon: "📊",
+      desc: "Atölye sonuç kağıtları (PDF veya görsel). Her atölye için sınırsız dosya yükleyebilirsin. Public sitedeki 'Sonuçlar' bölümünde gösterilir.",
+      fields: [
+        f("results.eyebrow", "Üst etiket", "text", "08 — sonuçlar"),
+        f("results.title",   "Başlık (HTML)", "html", "Atölye <em>sonuç</em> kağıtları."),
+        f("results.desc",    "Açıklama (HTML)", "html",
+          "Etkinlik sonunda her atölyenin tartışmalardan ürettiği sonuç raporları, çıktıları ve görselleri burada toplanır."),
+        ...[
+          { i: 1, def: "Atölye 01 · Çevre/İklim (EN)" },
+          { i: 2, def: "Atölye 02 · Savaş & Göç" },
+          { i: 3, def: "Atölye 03 · Gelecek Kaygısı" },
+          { i: 4, def: "Atölye 04 · Toplumsal & Kültürel" },
+          { i: 5, def: "Atölye 05 · Ekonomik Eşitsizlikler" },
+        ].flatMap(({ i, def }) => [
+          f(`results.ws${i}.heading`, `Atölye ${i} · başlık`, "text", def),
+          {
+            key: `results.ws${i}.files`,
+            label: `Atölye ${i} · sonuç kağıtları`,
+            type: "items",
+            itemFields: [
+              { key: "file",    label: "Dosya (PDF veya görsel)", type: "file-url", full: true },
+              { key: "name",    label: "Görünen ad", type: "text" },
+              { key: "caption", label: "Açıklama (opsiyonel)", type: "text" },
+            ],
+            defaultItem: { file: "", name: "", caption: "" },
+            default: [],
+            hint: "↑ Yükle ile PDF veya görsel ekle (max 15MB). Görünen ad boşsa dosya adı kullanılır. ↑↓ ile sırala, ✕ ile sil.",
+          },
+        ]),
       ],
     },
     {
@@ -584,6 +830,136 @@
       input.rows = 5;
       input.classList.add("html-input");
       input.value = value || "";
+    } else if (field.type === "image-url") {
+      // Wrapper holds: text input + upload button + thumbnail preview
+      const imgWrap = document.createElement("div");
+      imgWrap.className = "image-url-wrap";
+      imgWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;align-items:center;";
+
+      input = document.createElement("input");
+      input.type = "text";
+      input.value = value || "";
+      input.placeholder = "img/dosya.jpg veya https://… — ya da Yükle butonu kullan";
+      input.style.cssText = "flex:1;";
+
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/jpeg,image/png,image/webp,image/gif";
+      fileInput.style.display = "none";
+
+      const uploadBtn = document.createElement("button");
+      uploadBtn.type = "button";
+      uploadBtn.className = "btn btn-sm";
+      uploadBtn.textContent = "↑ Yükle";
+      uploadBtn.title = "Bilgisayardan resim seç (max 5MB, jpg/png/webp/gif)";
+      uploadBtn.addEventListener("click", () => fileInput.click());
+
+      const status = document.createElement("span");
+      status.style.cssText = "font-size:12px;color:#888;";
+
+      const thumb = document.createElement("img");
+      thumb.style.cssText = "max-width:200px;max-height:120px;border-radius:6px;border:1px solid #2a2a2a;display:none;";
+      function updateThumb(src) {
+        if (!src) { thumb.style.display = "none"; return; }
+        thumb.src = src.startsWith("http") || src.startsWith("/") ? src : "/" + src;
+        thumb.onload = () => { thumb.style.display = "block"; };
+        thumb.onerror = () => { thumb.style.display = "none"; };
+      }
+      updateThumb(value);
+
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+          status.textContent = "Dosya 5MB'dan büyük";
+          status.style.color = "#e44";
+          return;
+        }
+        status.textContent = "Yükleniyor… (" + Math.round(file.size / 1024) + "KB)";
+        status.style.color = "#888";
+        try {
+          const fd = new FormData();
+          fd.append("file", file);
+          const res = await fetch("/api/upload", { method: "POST", body: fd });
+          if (res.status === 401) {
+            status.textContent = "Yetki yok (oturum yenile)";
+            status.style.color = "#e44";
+            return;
+          }
+          if (res.status === 413) {
+            status.textContent = "Dosya çok büyük";
+            status.style.color = "#e44";
+            return;
+          }
+          if (!res.ok) {
+            const err = await res.text().catch(() => "");
+            status.textContent = "Hata: " + res.status + " " + err.slice(0, 60);
+            status.style.color = "#e44";
+            return;
+          }
+          const data = await res.json();
+          input.value = data.url;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          status.textContent = "✓ yüklendi (" + Math.round(data.bytes / 1024) + "KB)";
+          status.style.color = "#5c5";
+          updateThumb(data.url);
+        } catch (err) {
+          status.textContent = "Bağlantı hatası: " + err.message;
+          status.style.color = "#e44";
+        } finally {
+          fileInput.value = "";
+        }
+      });
+
+      input.addEventListener("input", () => updateThumb(input.value));
+
+      row.appendChild(input);
+      row.appendChild(uploadBtn);
+      row.appendChild(fileInput);
+      row.appendChild(status);
+      imgWrap.appendChild(row);
+      imgWrap.appendChild(thumb);
+      wrap.appendChild(imgWrap);
+
+      // events
+      const onChange = () => {
+        const v = input.value;
+        const sameDefault = String(v) === String(field.default ?? "");
+        if (sameDefault) {
+          delete edits[field.key];
+          wrap.classList.remove("modified");
+        } else {
+          edits[field.key] = v;
+          wrap.classList.add("modified");
+        }
+        saveState();
+        updateSidebarCount();
+      };
+      input.addEventListener("input", onChange);
+      input.addEventListener("change", onChange);
+
+      if (field.hint) {
+        const hint = document.createElement("div");
+        hint.className = "field-hint";
+        hint.textContent = field.hint;
+        wrap.appendChild(hint);
+      }
+
+      head.querySelector(".field-reset").addEventListener("click", (e) => {
+        e.preventDefault();
+        delete edits[field.key];
+        wrap.classList.remove("modified");
+        input.value = field.default || "";
+        updateThumb(field.default || "");
+        status.textContent = "";
+        saveState();
+        updateSidebarCount();
+      });
+
+      return wrap;
     } else if (field.type === "list") {
       input = document.createElement("textarea");
       input.rows = Math.max(4, Math.min(14, (Array.isArray(value) ? value.length : 4) + 1));
@@ -655,6 +1031,218 @@
     return wrap;
   }
 
+  // File URL sub-input for items lists — text + upload + thumb (image) or icon (PDF)
+  // Accepts PDF + JPEG/PNG/WebP/GIF; max 15MB.
+  function buildFileUrlSubInput(item, sub, commit) {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;flex-direction:column;gap:6px;";
+
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:6px;align-items:center;";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.dataset.sub = sub.key;
+    input.value = item[sub.key] || "";
+    input.placeholder = "URL veya ↑ Yükle (PDF/görsel)";
+    input.style.flex = "1";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "application/pdf,image/jpeg,image/png,image/webp,image/gif";
+    fileInput.style.display = "none";
+
+    const uploadBtn = document.createElement("button");
+    uploadBtn.type = "button";
+    uploadBtn.className = "btn btn-sm";
+    uploadBtn.textContent = "↑ Yükle";
+    uploadBtn.title = "Bilgisayardan PDF veya görsel seç (max 15MB)";
+    uploadBtn.style.cssText = "white-space:nowrap;";
+    uploadBtn.addEventListener("click", () => fileInput.click());
+
+    const status = document.createElement("span");
+    status.style.cssText = "font-size:11px;color:#888;min-width:40px;";
+
+    const preview = document.createElement("div");
+    preview.style.cssText = "display:none;align-self:flex-start;";
+    function isPdf(url) { return /\.pdf(\?|$)/i.test(url); }
+    function updatePreview(src) {
+      if (!src) { preview.style.display = "none"; preview.innerHTML = ""; return; }
+      const safeSrc = src.startsWith("http") || src.startsWith("/") ? src : "/" + src;
+      if (isPdf(src)) {
+        preview.style.display = "inline-flex";
+        preview.style.cssText += "padding:6px 10px;border:1px solid #2a2a2a;border-radius:6px;align-items:center;gap:8px;background:#0c0c0c;";
+        const fname = (src.split("/").pop() || "dosya.pdf");
+        preview.innerHTML = '<span style="font-size:18px;">📄</span><a href="' + safeSrc.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener" style="color:#bfff5e;text-decoration:none;font-size:12px;">' + fname.replace(/[<>]/g, "") + '</a>';
+      } else {
+        preview.style.cssText = "display:block;align-self:flex-start;";
+        const img = document.createElement("img");
+        img.src = safeSrc;
+        img.style.cssText = "max-width:160px;max-height:90px;border-radius:6px;border:1px solid #2a2a2a;";
+        img.onload = () => { preview.style.display = "block"; };
+        img.onerror = () => { preview.style.display = "none"; };
+        preview.innerHTML = "";
+        preview.appendChild(img);
+      }
+    }
+    updatePreview(input.value);
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 15 * 1024 * 1024) {
+        status.textContent = "15MB+";
+        status.style.color = "#e44";
+        return;
+      }
+      status.textContent = "yükleniyor…";
+      status.style.color = "#888";
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch("/api/upload", { method: "POST", body: fd });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          status.textContent = "hata " + res.status;
+          status.style.color = "#e44";
+          if (res.status === 401) status.textContent = "yetki yok";
+          if (res.status === 413) status.textContent = "çok büyük";
+          if (res.status === 400) status.textContent = "tip uygunsuz";
+          console.warn("upload failed:", res.status, errText);
+          return;
+        }
+        const data = await res.json();
+        input.value = data.url;
+        item[sub.key] = data.url;
+        // Auto-populate name if blank, from filename
+        if (!item.name) {
+          const fnameOnly = (data.url.split("/").pop() || "").replace(/^\d+-[a-f0-9]+-/, "").replace(/\.[a-z0-9]+$/i, "").replace(/-/g, " ");
+          item.name = fnameOnly;
+          // Also reflect in DOM
+          const nameInput = wrap.closest(".item-card") && wrap.closest(".item-card").querySelector('[data-sub="name"]');
+          if (nameInput) nameInput.value = item.name;
+        }
+        updatePreview(data.url);
+        status.textContent = "✓";
+        status.style.color = "#5c5";
+        commit();
+      } catch (err) {
+        status.textContent = "ağ hatası";
+        status.style.color = "#e44";
+      } finally {
+        fileInput.value = "";
+      }
+    });
+
+    input.addEventListener("input", () => {
+      item[sub.key] = input.value;
+      updatePreview(input.value);
+      commit();
+    });
+
+    row.appendChild(input);
+    row.appendChild(uploadBtn);
+    row.appendChild(fileInput);
+    row.appendChild(status);
+    wrap.appendChild(row);
+    wrap.appendChild(preview);
+    return wrap;
+  }
+
+  // Image URL sub-input for items lists — text + upload + thumbnail
+  function buildImageUrlSubInput(item, sub, commit) {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;flex-direction:column;gap:6px;";
+
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:6px;align-items:center;";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.dataset.sub = sub.key;
+    input.value = item[sub.key] || "";
+    input.placeholder = "URL veya ↑ Yükle";
+    input.style.flex = "1";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/jpeg,image/png,image/webp,image/gif";
+    fileInput.style.display = "none";
+
+    const uploadBtn = document.createElement("button");
+    uploadBtn.type = "button";
+    uploadBtn.className = "btn btn-sm";
+    uploadBtn.textContent = "↑ Yükle";
+    uploadBtn.title = "Bilgisayardan resim seç (max 5MB)";
+    uploadBtn.style.cssText = "white-space:nowrap;";
+    uploadBtn.addEventListener("click", () => fileInput.click());
+
+    const status = document.createElement("span");
+    status.style.cssText = "font-size:11px;color:#888;min-width:40px;";
+
+    const thumb = document.createElement("img");
+    thumb.style.cssText = "max-width:160px;max-height:90px;border-radius:6px;border:1px solid #2a2a2a;display:none;align-self:flex-start;";
+    function updateThumb(src) {
+      if (!src) { thumb.style.display = "none"; return; }
+      thumb.src = src.startsWith("http") || src.startsWith("/") ? src : "/" + src;
+      thumb.onload = () => { thumb.style.display = "block"; };
+      thumb.onerror = () => { thumb.style.display = "none"; };
+    }
+    updateThumb(input.value);
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        status.textContent = "5MB+";
+        status.style.color = "#e44";
+        return;
+      }
+      status.textContent = "yükleniyor…";
+      status.style.color = "#888";
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch("/api/upload", { method: "POST", body: fd });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          status.textContent = "hata " + res.status;
+          status.style.color = "#e44";
+          if (res.status === 401) status.textContent = "yetki yok";
+          if (res.status === 413) status.textContent = "çok büyük";
+          console.warn("upload failed:", res.status, errText);
+          return;
+        }
+        const data = await res.json();
+        input.value = data.url;
+        item[sub.key] = data.url;
+        updateThumb(data.url);
+        status.textContent = "✓";
+        status.style.color = "#5c5";
+        commit();
+      } catch (err) {
+        status.textContent = "ağ hatası";
+        status.style.color = "#e44";
+      } finally {
+        fileInput.value = "";
+      }
+    });
+
+    input.addEventListener("input", () => {
+      item[sub.key] = input.value;
+      updateThumb(input.value);
+      commit();
+    });
+
+    row.appendChild(input);
+    row.appendChild(uploadBtn);
+    row.appendChild(fileInput);
+    row.appendChild(status);
+    wrap.appendChild(row);
+    wrap.appendChild(thumb);
+    return wrap;
+  }
+
   function buildItemsField(field) {
     const wrap = document.createElement("div");
     wrap.className = "field" + (edits[field.key] !== undefined ? " modified" : "");
@@ -701,6 +1289,22 @@
         field.itemFields.forEach(sub => {
           const cell = document.createElement("div");
           cell.className = "field-mini" + (sub.full ? " full" : "");
+          if (sub.type === "image-url") {
+            const labelEl = document.createElement("label");
+            labelEl.textContent = sub.label;
+            cell.appendChild(labelEl);
+            cell.appendChild(buildImageUrlSubInput(item, sub, commit));
+            grid.appendChild(cell);
+            return;
+          }
+          if (sub.type === "file-url") {
+            const labelEl = document.createElement("label");
+            labelEl.textContent = sub.label;
+            cell.appendChild(labelEl);
+            cell.appendChild(buildFileUrlSubInput(item, sub, commit));
+            grid.appendChild(cell);
+            return;
+          }
           let inputHtml;
           if (sub.type === "select") {
             inputHtml = `<select data-sub="${sub.key}">${
@@ -867,7 +1471,8 @@
         refreshPreview();
         if (currentSection) renderFields(currentSection.fields);
         renderSidebar();
-        toast("JSON içe aktarıldı", "success");
+        toast("JSON içe aktarıldı, yayınlanıyor…", "success");
+        syncToServer();
       } catch (err) {
         toast("Geçersiz JSON dosyası", "error");
       }
@@ -877,13 +1482,14 @@
   });
 
   $("#btn-reset").addEventListener("click", () => {
-    if (!confirm("Tüm değişiklikleri sıfırlamak ve varsayılana dönmek istediğine emin misin? Bu işlem geri alınamaz.")) return;
+    if (!confirm("Tüm değişiklikleri sıfırlamak ve varsayılana dönmek istediğine emin misin? Bu işlem CANLI siteyi de sıfırlar ve geri alınamaz.")) return;
     edits = {};
     localStorage.removeItem(STORE_KEY);
     if (currentSection) renderFields(currentSection.fields);
     renderSidebar();
     refreshPreview();
-    toast("Tüm değişiklikler sıfırlandı");
+    toast("Sıfırlandı, yayınlanıyor…");
+    syncToServer();
   });
 
   $("#btn-refresh").addEventListener("click", () => {
